@@ -5,41 +5,39 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React from 'react';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+} from 'react-native';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+function App(): React.JSX.Element {
+  const [count, setCount] = React.useState(0);
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <>
+      {/* <Header/> */}
+      {/* <View style={{height: 100, backgroundColor: 'red'}}/> */}
+      <ScrollView>
+        <Pressable style={{backgroundColor: 'blue', paddingTop: 100}} onPress={() => {
+          console.log('pressed');
+          setCount(c => c + 1);
+        }}>
+          <Text>Press me</Text>
+        </Pressable>
+        {Array.from({length: count}).map((_, i) => (
+          <TextInput
+            style={{ height:50, borderColor: 'yellow', backgroundColor: 'pink', borderWidth: 5, width: '50%' }}
+            key={i}
+            autoFocus={i === count - 1}>
+              Item {i + 1}
+          </TextInput>
+        ))}
+      </ScrollView>
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
